@@ -197,6 +197,17 @@
       "removeTitle": "Usuń odbiór",
       "removeAria": "Usuń {{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "Co 2 tygodnie",
+      "everyFourWeeks": "Co 4 tygodnie",
+      "until": "Powtarzaj do",
+      "hint": "Każdy termin jest zapisywany osobno. Jeśli święto przesunie odbiór, usuń tylko ten termin i dodaj nowy.",
+      "addedBody_one": "Liczba zapisanych odbiorów: {{count}}, ostatni w dniu {{date}}.",
+      "addedBody_other": "Liczba zapisanych odbiorów: {{count}}, ostatni w dniu {{date}}.",
+      "removeTitle": "Usuń powtarzający się odbiór",
+      "removeOne": "Tylko ten odbiór",
+      "removeLater": "Ten i wszystkie późniejsze ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Nowy odbiór",
       "title": "Dodaj termin odbioru",

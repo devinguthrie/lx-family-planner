@@ -197,6 +197,17 @@
       "removeTitle": "Rimuovi raccolta",
       "removeAria": "Rimuovi {{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "Ogni 2 settimane",
+      "everyFourWeeks": "Ogni 4 settimane",
+      "until": "Ripeti fino al",
+      "hint": "Ogni data viene salvata separatamente. Se una festività sposta una raccolta, elimina solo quella data e aggiungi la nuova.",
+      "addedBody_one": "{{count}} raccolta salvata, l’ultima il {{date}}.",
+      "addedBody_other": "{{count}} raccolte salvate, l’ultima il {{date}}.",
+      "removeTitle": "Rimuovi raccolta ricorrente",
+      "removeOne": "Solo questa raccolta",
+      "removeLater": "Questa e tutte le successive ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Nuova raccolta",
       "title": "Aggiungi data di raccolta",

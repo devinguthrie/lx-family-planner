@@ -197,6 +197,17 @@
       "removeTitle": "Retirer la collecte",
       "removeAria": "Retirer {{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "Toutes les 2 semaines",
+      "everyFourWeeks": "Toutes les 4 semaines",
+      "until": "Répéter jusqu’au",
+      "hint": "Chaque date est enregistrée séparément. Si un jour férié décale une collecte, supprimez seulement cette date et ajoutez la nouvelle.",
+      "addedBody_one": "{{count}} collecte enregistrée, la dernière le {{date}}.",
+      "addedBody_other": "{{count}} collectes enregistrées, la dernière le {{date}}.",
+      "removeTitle": "Supprimer la collecte récurrente",
+      "removeOne": "Seulement cette collecte",
+      "removeLater": "Celle-ci et toutes les suivantes ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Nouvelle collecte",
       "title": "Ajouter une date de collecte",

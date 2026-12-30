@@ -37,3 +37,32 @@ export function trashGroupTitle(group, titleForItem = item => item?.title || '')
     .filter(Boolean);
   return [...new Set(labels)].join(' · ');
 }
+
+// Longest repeating schedule that can be created at once. Weekly pickups stay
+// well below the 500-record limit of the bulk endpoint.
+export const TRASH_REPEAT_MAX_DAYS = 730;
+export const TRASH_REPEAT_WEEKS = [1, 2, 4];
+
+export function addTrashDays(date, days) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+  if (!match) return '';
+  const [year, month, day] = match.slice(1).map(Number);
+  return new Date(Date.UTC(year, month - 1, day + days))
+    .toISOString()
+    .slice(0, 10);
+}
+
+export function trashPickupDates({ date, repeatWeeks = 0, until = '' } = {}) {
+  const start = addTrashDays(date, 0);
+  if (!start) return [];
+  const weeks = Number(repeatWeeks);
+  if (!TRASH_REPEAT_WEEKS.includes(weeks)) return [start];
+  const limit = addTrashDays(start, TRASH_REPEAT_MAX_DAYS);
+  const requestedEnd = addTrashDays(until, 0) || start;
+  const end = requestedEnd < limit ? requestedEnd : limit;
+  const dates = [];
+  for (let next = start; next <= end; next = addTrashDays(next, weeks * 7)) {
+    dates.push(next);
+  }
+  return dates;
+}

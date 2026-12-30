@@ -208,6 +208,17 @@
       "removeTitle": "Termin entfernen",
       "removeAria": "{{title}} entfernen"
     },
+    "series": {
+      "everyTwoWeeks": "Alle 2 Wochen",
+      "everyFourWeeks": "Alle 4 Wochen",
+      "until": "Wiederholen bis",
+      "hint": "Jeder Termin wird einzeln gespeichert. Verschiebt sich eine Abholung wegen eines Feiertags, lösche nur diesen Termin und trage das neue Datum ein.",
+      "addedBody_one": "{{count}} Abholung gespeichert, die letzte am {{date}}.",
+      "addedBody_other": "{{count}} Abholungen gespeichert, die letzte am {{date}}.",
+      "removeTitle": "Wiederkehrende Abholung entfernen",
+      "removeOne": "Nur diesen Termin",
+      "removeLater": "Diesen und alle späteren Termine ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Neue Abholung",
       "title": "Mülltermin eintragen",

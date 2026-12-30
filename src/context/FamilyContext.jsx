@@ -2973,6 +2973,22 @@ export function FamilyProvider({ children }) {
       withActionError
     ]);
 
+  const deleteTrashSeries = useCallback((seriesId, fromDate) =>
+    withActionError(async () => {
+      const data = await apiRequest(
+        `/api/trash/series/${encodeURIComponent(seriesId)}?from=${encodeURIComponent(fromDate)}`,
+        { method: 'DELETE' }
+      );
+      setResources(previous => ({
+        ...previous,
+        trashEvents: previous.trashEvents.filter(
+          item => item.seriesId !== seriesId || item.date < fromDate
+        )
+      }));
+      versionRef.current = Number(data.version || versionRef.current);
+      return data;
+    }), [withActionError]);
+
   const addFamilyLink = useCallback(record =>
     withActionError(() => createResource('familyTree', {
       id: makeId('family-link'),
@@ -3679,6 +3695,7 @@ export function FamilyProvider({ children }) {
     addTrashEvents,
     updateTrashEvent,
     deleteTrashEvent,
+    deleteTrashSeries,
     moodCheckins: resources.moodCheckins,
     addMoodCheckin,
     dailyRoutines: resources.dailyRoutines,

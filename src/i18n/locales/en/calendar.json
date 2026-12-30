@@ -208,6 +208,17 @@
       "removeTitle": "Remove pickup",
       "removeAria": "Remove {{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "Every 2 weeks",
+      "everyFourWeeks": "Every 4 weeks",
+      "until": "Repeat until",
+      "hint": "Each date is saved separately. If a holiday moves one pickup, delete just that date and add the new one.",
+      "addedBody_one": "{{count}} pickup saved, the last on {{date}}.",
+      "addedBody_other": "{{count}} pickups saved, the last on {{date}}.",
+      "removeTitle": "Remove repeating pickup",
+      "removeOne": "Only this pickup",
+      "removeLater": "This and all later pickups ({{count}})"
+    },
     "dialog": {
       "eyebrow": "New pickup",
       "title": "Add pickup date",

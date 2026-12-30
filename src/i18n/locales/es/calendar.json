@@ -197,6 +197,17 @@
       "removeTitle": "Eliminar recogida",
       "removeAria": "Eliminar {{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "Cada 2 semanas",
+      "everyFourWeeks": "Cada 4 semanas",
+      "until": "Repetir hasta",
+      "hint": "Cada fecha se guarda por separado. Si un festivo cambia una recogida, elimina solo esa fecha y añade la nueva.",
+      "addedBody_one": "{{count}} recogida guardada, la última el {{date}}.",
+      "addedBody_other": "{{count}} recogidas guardadas, la última el {{date}}.",
+      "removeTitle": "Eliminar recogida periódica",
+      "removeOne": "Solo esta recogida",
+      "removeLater": "Esta y todas las posteriores ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Nueva recogida",
       "title": "Añadir fecha de recogida",

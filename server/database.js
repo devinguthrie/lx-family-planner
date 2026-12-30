@@ -1785,6 +1785,22 @@ function archiveRecordInTransaction(familyId, type, id, deletedByMemberId, now) 
     };
 }
 
+export function deleteTrashSeries(familyId, seriesId, fromDate) {
+  if (!seriesId || !fromDate) return 0;
+  return withTransaction(() => {
+    const records = listRecords(familyId, 'trashEvents').filter(record =>
+      record.seriesId === seriesId && String(record.date || '') >= fromDate
+    );
+    const remove = database.prepare(`
+      DELETE FROM family_records
+      WHERE family_id = ? AND type = 'trashEvents' AND id = ?
+    `);
+    for (const record of records) remove.run(familyId, record.id);
+    if (records.length) bumpFamilyVersion(familyId);
+    return records.length;
+  });
+}
+
 export function archiveCalendarImport(familyId, batchId, deletedByMemberId = null) {
   if (!batchId) return 0;
   return withTransaction(() => {

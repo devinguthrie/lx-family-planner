@@ -197,6 +197,17 @@
       "removeTitle": "Ophaling verwijderen",
       "removeAria": "{{title}} verwijderen"
     },
+    "series": {
+      "everyTwoWeeks": "Elke 2 weken",
+      "everyFourWeeks": "Elke 4 weken",
+      "until": "Herhalen tot en met",
+      "hint": "Elke datum wordt apart opgeslagen. Verschuift een ophaling door een feestdag, verwijder dan alleen die datum en voeg de nieuwe toe.",
+      "addedBody_one": "{{count}} ophaling opgeslagen, de laatste op {{date}}.",
+      "addedBody_other": "{{count}} ophalingen opgeslagen, de laatste op {{date}}.",
+      "removeTitle": "Terugkerende ophaling verwijderen",
+      "removeOne": "Alleen deze ophaling",
+      "removeLater": "Deze en alle latere ophalingen ({{count}})"
+    },
     "dialog": {
       "eyebrow": "Nieuwe ophaling",
       "title": "Ophaaldatum toevoegen",

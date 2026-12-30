@@ -4,6 +4,8 @@ Alle wichtigen Änderungen am LX Family Planner werden hier festgehalten.
 
 ## [Unveröffentlicht]
 
+- Wiederkehrende Abholungen (wöchentlich, alle zwei oder vier Wochen) direkt im Müllkalender anlegen. Termine bleiben für Feiertage einzeln änderbar, und eine ganze Serie lässt sich auf einmal entfernen.
+
 ## [1.22.2] – 2026-11-05
 
 - Volltextsuche im Kalender über Titel, Ort und Notizen. Mehrere Suchbegriffe werden gemeinsam berücksichtigt; passende vergangene Termine bleiben auffindbar, ohne die normale Kalenderansicht zu verändern.

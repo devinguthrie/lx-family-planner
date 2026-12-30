@@ -25039,6 +25039,25 @@ body:has(.modal-backdrop) .problem-report-launcher {
   margin-bottom: 18px;
 }
 
+.trash-repeat-hint {
+  display: block;
+  margin-top: 7px;
+}
+
+.trash-series-dialog {
+  width: min(440px, calc(100vw - 30px));
+}
+
+.trash-series-actions {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.trash-series-actions button {
+  justify-content: center;
+}
+
 .trash-add-actions {
   justify-content: flex-end;
   gap: 9px;

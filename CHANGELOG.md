@@ -6,6 +6,8 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md)
 
 ## [Unreleased]
 
+- Add repeating waste pickups (weekly, every two or four weeks) directly in the waste calendar. Dates stay individually editable for holidays, and a whole series can be removed at once.
+
 ## [1.22.2] — 2026-11-05
 
 - Add full-text calendar search across event titles, locations and notes. Multiple terms are combined, and past matching events stay discoverable without changing the normal calendar view.

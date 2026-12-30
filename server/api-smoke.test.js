@@ -1077,6 +1077,34 @@ test('family flow stays isolated, authorized and internally consistent', async (
   );
   assert.deepEqual(disabledTrashReminder.body.record.reminders, []);
 
+  const seriesPickups = await request('/api/resources/trashEvents/bulk', {
+    method: 'POST',
+    headers: authenticatedHeaders,
+    body: JSON.stringify({
+      records: ['2031-01-03', '2031-01-10', '2031-01-17'].map(date => ({
+        id: `series-a-${date}`, seriesId: 'series-a', title: 'Restmüll', type: 'rest', date
+      })).concat({ id: 'series-b-1', seriesId: 'series-b', title: 'Papier', type: 'papier', date: '2031-01-17' })
+    })
+  });
+  assert.equal(seriesPickups.body.records.length, 4);
+  assert.equal(seriesPickups.body.records[0].seriesId, 'series-a');
+  await request('/api/trash/series/series-a?from=2031-01-10', { method: 'DELETE' }, 401);
+  await request('/api/trash/series/series-a', { method: 'DELETE', headers: authenticatedHeaders }, 400);
+  const removedSeries = await request(
+    '/api/trash/series/series-a?from=2031-01-10',
+    { method: 'DELETE', headers: authenticatedHeaders }
+  );
+  assert.equal(removedSeries.body.count, 2);
+  await request(
+    '/api/trash/series/series-a?from=2031-01-10',
+    { method: 'DELETE', headers: authenticatedHeaders },
+    404
+  );
+  // The earlier pickup and the other series must survive.
+  for (const id of ['series-a-2031-01-03', 'series-b-1']) {
+    await request(`/api/resources/trashEvents/${id}`, { method: 'DELETE', headers: authenticatedHeaders });
+  }
+
   const childBirthday = await request(
     `/api/members/${childOne.id}`,
     {

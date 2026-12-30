@@ -208,6 +208,17 @@
       "removeTitle": "删除收运",
       "removeAria": "删除{{title}}"
     },
+    "series": {
+      "everyTwoWeeks": "每2周",
+      "everyFourWeeks": "每4周",
+      "until": "重复至",
+      "hint": "每个日期会单独保存。如果某次收运因节假日改期，只需删除该日期并添加新日期。",
+      "addedBody_one": "已保存{{count}}次收运，最后一次为{{date}}。",
+      "addedBody_other": "已保存{{count}}次收运，最后一次为{{date}}。",
+      "removeTitle": "删除重复收运",
+      "removeOne": "仅此次收运",
+      "removeLater": "此次及之后的所有收运（{{count}}）"
+    },
     "dialog": {
       "eyebrow": "新收运",
       "title": "添加收运日期",

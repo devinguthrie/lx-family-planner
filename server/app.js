@@ -16,7 +16,7 @@ import BringApi from 'bring-shopping';
 import webPush from 'web-push';
 import { parseICalendar } from '../shared/icsCalendar.js';
 import { previewCalendarImport } from '../shared/icsImport.js';
-import { archiveCalendarImport } from './database.js';
+import { archiveCalendarImport, deleteTrashSeries } from './database.js';
 import { eventAudienceIds } from '../shared/calendarAudience.js';
 import { parseCustomThemeCss } from '../shared/customThemeCss.js';
 import {
@@ -8415,6 +8415,19 @@ export function createApp() {
       publishFamilyChange(req.session.familyId, 'events');
       queueNextcloudEventSync(req.session.familyId);
     }
+    res.json({ success: true, count, version: getFamilyVersion(req.session.familyId) });
+  });
+
+  app.delete('/api/trash/series/:seriesId', requireAuth, requireAdult, (req, res) => {
+    const from = cleanDate(req.query.from, '');
+    if (!from) {
+      return res.status(400).json({ success: false, error: translate('errors.trashDateInvalid') });
+    }
+    const count = deleteTrashSeries(req.session.familyId, req.params.seriesId, from);
+    if (!count) {
+      return res.status(404).json({ success: false, error: translate('errors.trashEventNotFound') });
+    }
+    publishFamilyChange(req.session.familyId, 'trashEvents');
     res.json({ success: true, count, version: getFamilyVersion(req.session.familyId) });
   });
 

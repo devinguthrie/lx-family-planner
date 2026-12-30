@@ -21,7 +21,13 @@ import { useFamily } from '../../context/FamilyContext';
 import { formatDate } from '../../utils/formatting';
 import { parseICalendar } from '../../../shared/icsCalendar.js';
 import { canManageFamily } from '../../constants/roles';
-import { groupTrashEventsByDate, trashGroupTitle } from '../../../shared/trashSchedule.js';
+import {
+  addTrashDays,
+  groupTrashEventsByDate,
+  TRASH_REPEAT_MAX_DAYS,
+  trashGroupTitle,
+  trashPickupDates
+} from '../../../shared/trashSchedule.js';
 import { useViewportScrollLock } from '../../hooks/useViewportScrollLock';
 import EventReminderDialog from './EventReminderDialog';
 import EventReminderPicker from './EventReminderPicker';
@@ -95,6 +101,7 @@ export default function TrashCalendarView() {
     addTrashEvents,
     updateTrashEvent,
     deleteTrashEvent,
+    deleteTrashSeries,
     activeHousehold,
     activeMember,
     calendarSubscriptions,
@@ -112,11 +119,24 @@ export default function TrashCalendarView() {
   const [newReminders, setNewReminders] = useState([
     ...TRASH_DEFAULT_REMINDERS
   ]);
+  const [repeatWeeks, setRepeatWeeks] = useState(0);
+  const [repeatUntil, setRepeatUntil] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [reminderEvent, setReminderEvent] = useState(null);
   const [isFeedOpen, setIsFeedOpen] = useState(false);
   const [feedBusy, setFeedBusy] = useState('');
   const [feedForm, setFeedForm] = useState({ name: '', url: '' });
-  useViewportScrollLock(isAddOpen || isFeedOpen || Boolean(reminderEvent));
+  useViewportScrollLock(
+    isAddOpen || isFeedOpen || Boolean(reminderEvent) || Boolean(deleteTarget)
+  );
+  // Without an explicit end date a repeating schedule covers one year.
+  const effectiveUntil = repeatUntil || addTrashDays(newDate, 364);
+  const pickupDates = trashPickupDates({
+    date: newDate,
+    repeatWeeks,
+    until: effectiveUntil
+  });
   const canManage = canManageFamily(activeMember);
   const trashSubscriptions = useMemo(
     () => calendarSubscriptions.filter(subscription => subscription.kind === 'trash'),
@@ -141,6 +161,8 @@ export default function TrashCalendarView() {
   const closeAddDialog = () => {
     setIsAddOpen(false);
     setNewReminders([...TRASH_DEFAULT_REMINDERS]);
+    setRepeatWeeks(0);
+    setRepeatUntil('');
   };
 
   const handleImportTrashICS = event => {
@@ -180,22 +202,50 @@ export default function TrashCalendarView() {
 
   const handleAddManual = async event => {
     event.preventDefault();
-    const result = await addTrashEvent({
-      id: `trsh-${Date.now()}`,
-      title: newTitle,
-      date: newDate,
-      type: newType,
-      reminders: newReminders
-    });
+    if (isSaving || !pickupDates.length) return;
+    const pickup = { title: newTitle, type: newType, reminders: newReminders };
+    const seriesId = `trsh-series-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    setIsSaving(true);
+    const result = pickupDates.length > 1
+      ? await addTrashEvents(pickupDates.map(date => ({
+          ...pickup,
+          id: `${seriesId}-${date}`,
+          date,
+          seriesId
+        })))
+      : await addTrashEvent({
+          ...pickup,
+          id: `trsh-${Date.now()}`,
+          date: pickupDates[0]
+        });
+    setIsSaving(false);
     if (!result) return;
     closeAddDialog();
+    const lastDate = formatDate(localTrashDate(pickupDates.at(-1)));
     showToast(
       t('trash.toast.addedTitle'),
-      t('trash.toast.addedBody', {
-        date: formatDate(localTrashDate(newDate))
-      }),
+      pickupDates.length > 1
+        ? t('trash.series.addedBody', { count: pickupDates.length, date: lastDate })
+        : t('trash.toast.addedBody', { date: lastDate }),
       'success'
     );
+  };
+
+  const requestDelete = entry => {
+    const count = entry.seriesId
+      ? trashEvents.filter(
+          item => item.seriesId === entry.seriesId && item.date >= entry.date
+        ).length
+      : 1;
+    if (count > 1) setDeleteTarget({ entry, count });
+    else deleteTrashEvent(entry.id);
+  };
+
+  const confirmDelete = async wholeSeries => {
+    const { entry } = deleteTarget;
+    setDeleteTarget(null);
+    if (wholeSeries) await deleteTrashSeries(entry.seriesId, entry.date);
+    else await deleteTrashEvent(entry.id);
   };
 
   const connectTrashFeed = async event => {
@@ -448,7 +498,7 @@ export default function TrashCalendarView() {
                     <button
                       type="button"
                       className="icon-circle-btn trash-delete-button"
-                      onClick={() => deleteTrashEvent(item.id)}
+                      onClick={() => requestDelete(item)}
                       title={t('trash.schedule.removeTitle')}
                       aria-label={t('trash.schedule.removeAria', {
                         title: itemTitle
@@ -482,7 +532,7 @@ export default function TrashCalendarView() {
                           <button
                             type="button"
                             className="icon-circle-btn trash-delete-button"
-                            onClick={() => deleteTrashEvent(entry.id)}
+                            onClick={() => requestDelete(entry)}
                             title={t('trash.schedule.removeTitle')}
                             aria-label={t('trash.schedule.removeAria', {
                               title: entryTitle
@@ -572,6 +622,47 @@ export default function TrashCalendarView() {
                 />
               </div>
 
+              <div className="form-group">
+                <label className="form-label" htmlFor="trash-repeat">
+                  {t('editor.recurrence.frequency')}
+                </label>
+                <select
+                  id="trash-repeat"
+                  className="form-select"
+                  value={repeatWeeks}
+                  onChange={event => setRepeatWeeks(Number(event.target.value))}
+                >
+                  <option value={0}>{t('editor.recurrence.rules.none')}</option>
+                  <option value={1}>{t('editor.recurrence.rules.weekly')}</option>
+                  <option value={2}>{t('trash.series.everyTwoWeeks')}</option>
+                  <option value={4}>{t('trash.series.everyFourWeeks')}</option>
+                </select>
+              </div>
+
+              {repeatWeeks > 0 && (
+                <div className="form-group">
+                  <label className="form-label" htmlFor="trash-repeat-until">
+                    {t('trash.series.until')}
+                  </label>
+                  <input
+                    id="trash-repeat-until"
+                    type="date"
+                    className="form-input"
+                    value={effectiveUntil}
+                    min={newDate}
+                    max={addTrashDays(newDate, TRASH_REPEAT_MAX_DAYS)}
+                    onChange={event => setRepeatUntil(event.target.value)}
+                    aria-describedby="trash-repeat-hint"
+                    required
+                  />
+                  <small id="trash-repeat-hint" className="trash-repeat-hint">
+                    <strong>{t('trash.feed.pickupCount', { count: pickupDates.length })}</strong>
+                    {' · '}
+                    {t('trash.series.hint')}
+                  </small>
+                </div>
+              )}
+
               <EventReminderPicker
                 value={newReminders}
                 onChange={setNewReminders}
@@ -581,12 +672,52 @@ export default function TrashCalendarView() {
                 <button type="button" className="btn-secondary" onClick={closeAddDialog}>
                   {t('common:actions.cancel')}
                 </button>
-                <button type="submit" className="btn-primary">
+                <button type="submit" className="btn-primary" disabled={isSaving}>
                   {t('trash.dialog.save')}
                 </button>
               </div>
             </form>
           </div>
+          </div>,
+          document.body
+        )
+        : null}
+
+      {deleteTarget
+        ? createPortal(
+          <div className="modal-backdrop" onClick={() => setDeleteTarget(null)}>
+            <div
+              className="modal-card trash-series-dialog"
+              onClick={event => event.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="trash-series-title"
+            >
+              <h2 id="trash-series-title" className="card-title">
+                {t('trash.series.removeTitle')}
+              </h2>
+              <p>
+                {titleForItem(deleteTarget.entry)}
+                {' · '}
+                {formatDate(localTrashDate(deleteTarget.entry.date), {
+                  weekday: 'short',
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric'
+                })}
+              </p>
+              <div className="trash-series-actions">
+                <button type="button" className="btn-secondary" onClick={() => confirmDelete(false)}>
+                  {t('trash.series.removeOne')}
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => confirmDelete(true)}>
+                  {t('trash.series.removeLater', { count: deleteTarget.count })}
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => setDeleteTarget(null)}>
+                  {t('common:actions.cancel')}
+                </button>
+              </div>
+            </div>
           </div>,
           document.body
         )
