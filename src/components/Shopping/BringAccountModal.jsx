@@ -20,6 +20,7 @@ export default function BringAccountModal() {
     isBringModalOpen,
     setIsBringModalOpen,
     bringCredentials,
+    shoppingSettings,
     connectBringLogin,
     completeBringConnection,
     disconnectBring,
@@ -35,7 +36,7 @@ export default function BringAccountModal() {
   const [error, setError] = useState('');
   useViewportScrollLock(isBringModalOpen);
 
-  if (!isBringModalOpen) return null;
+  if (!isBringModalOpen || !shoppingSettings.bringEnabled) return null;
 
   const close = () => {
     setIsBringModalOpen(false);

@@ -185,6 +185,7 @@
     "ingredients": {
       "title": "Ingrédients ({{count}})",
       "addToList": "🛒 Ajouter à la liste Bring!",
+      "addToShoppingList": "🛒 Ajouter à la liste de courses",
       "addedTitle": "🛒 Ingrédients ajoutés",
       "addedBody_one": "{{count}} ingrédient pour « {{title}} » est sur la liste de courses !",
       "addedBody_other": "{{count}} ingrédients pour « {{title}} » sont sur la liste de courses !"

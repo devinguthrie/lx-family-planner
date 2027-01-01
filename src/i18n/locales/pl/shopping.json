@@ -3,6 +3,7 @@
     "eyebrow": "Rodzinny targ",
     "title": "Czego brakuje w domu?",
     "subtitle": "Przeglądaj pełny katalog Bring! lub dodaj własną pozycję.",
+    "subtitleLocal": "Przeglądaj standardowe pozycje lub dodaj własną.",
     "statusLive": "Na żywo z „{{listName}}”",
     "statusLocal": "Lokalna lista rodzinna",
     "catalogItems": "{{total}} pozycji standardowych",
@@ -16,7 +17,8 @@
     "searchAria": "Szukaj pozycji lub utwórz nową",
     "quantityLabel": "Ilość",
     "quantityAria": "Ilość lub notatka",
-    "hint": "Nie znaleziono? Wpisany termin zostanie dodany jako Twoja własna pozycja Bring!."
+    "hint": "Nie znaleziono? Wpisany termin zostanie dodany jako Twoja własna pozycja Bring!.",
+    "hintLocal": "Nie znaleziono? Wpisany termin zostanie dodany jako Twoja własna pozycja."
   },
   "list": {
     "kicker": "Twoja lista",
@@ -38,6 +40,38 @@
     "onList": "Na liście",
     "noResultsTitle": "Brak dopasowania w katalogu – nie ma problemu.",
     "noResultsHint": "Użyj „Dodaj”, aby utworzyć „{{query}}” jako własną pozycję."
+  },
+  "options": {
+    "title": "Opcje listy",
+    "bringLabel": "Używaj Bring!",
+    "bringHint": "Po wyłączeniu Bring! jest ukryte i nie są do niego wysyłane żadne zapytania. Zapisane połączenie zostaje zachowane.",
+    "pricesLabel": "Szacuj ceny (dolary amerykańskie)",
+    "pricesHint": "Najpierw używa zapisanych przez Ciebie cen, a w razie ich braku przybliżonych średnich z USA.",
+    "storeLabel": "Sklep",
+    "storePlaceholder": "np. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "Średnia dla zachodu USA, {{month}}: {{price}}",
+    "averageUs": "Średnia dla USA, {{month}}: {{price}}",
+    "savedAt": "{{store}}: {{price}}, sprawdzono {{date}}",
+    "yourStore": "Twój sklep",
+    "editTitle": "Cena: {{name}}",
+    "priceLabel": "Cena",
+    "unitLabel": "Cena dotyczy",
+    "unitEach": "za sztukę",
+    "unitPound": "za lb",
+    "add": "Dodaj cenę",
+    "chipAria": "Zmień cenę: {{name}}, {{price}}",
+    "total": "Szacunkowo {{price}}",
+    "coverage": "Pozycje z ceną: {{priced}} z {{total}}.",
+    "averagesUsed": "Średnie ceny: {{total}}. Przy cenie za lb liczba 1 oznacza 1 lb.",
+    "bookTitle": "Twoje ceny ({{count}})",
+    "bulkLabel": "Dodaj kilka cen naraz, jedna pozycja w wierszu",
+    "bulkRejected": "Nierozpoznane wiersze: {{count}}. Zapisz je jak „Milk 3.48”.",
+    "bulkSave": "Zapisz ceny",
+    "before": "wcześniej {{price}}",
+    "deleteAria": "Usuń cenę: {{name}}"
   },
   "accountModal": {
     "eyebrow": "Opcjonalna integracja",

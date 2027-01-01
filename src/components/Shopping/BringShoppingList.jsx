@@ -10,6 +10,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Settings2,
   ShoppingBag,
   Smartphone,
   Sparkles,
@@ -19,6 +20,19 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useFamily } from '../../context/FamilyContext';
 import BringAccountModal from './BringAccountModal';
+import {
+  formatPrice,
+  PriceBook,
+  PriceEditor,
+  ShoppingOptions,
+  usePriceDescription
+} from './GroceryPrices';
+import { canManageFamily } from '../../constants/roles';
+import {
+  estimateGroceryItem,
+  estimateGroceryList,
+  findGroceryPrice
+} from '../../../shared/groceryPrices.js';
 import {
   displayShoppingItemIcon,
   shoppingItemIcon
@@ -127,8 +141,14 @@ export default function BringShoppingList() {
     bringCatalog,
     fetchBringCatalog,
     setIsBringModalOpen,
-    fetchBringLiveItems
+    fetchBringLiveItems,
+    activeMember,
+    groceryPrices,
+    shoppingSettings
   } = useFamily();
+  const { bringEnabled, priceEstimatesEnabled } = shoppingSettings;
+  const canManage = canManageFamily(activeMember);
+  const describePrice = usePriceDescription();
 
   const [query, setQuery] = useState('');
   const [quantity, setQuantity] = useState('1x');
@@ -136,6 +156,8 @@ export default function BringShoppingList() {
   const [addingName, setAddingName] = useState('');
   const [syncing, setSyncing] = useState(false);
   const [showRecent, setShowRecent] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
+  const [priceItemId, setPriceItemId] = useState('');
 
   useEffect(() => {
     fetchBringCatalog();
@@ -212,6 +234,11 @@ export default function BringShoppingList() {
     item => item.isSelected && !item.inCart
   );
   const recentItems = shoppingItems.filter(item => item.inCart);
+  const listEstimate = estimateGroceryList(activeItems, groceryPrices);
+  const queryPrice = priceEstimatesEnabled
+    ? findGroceryPrice(query, groceryPrices)
+    : null;
+  const pricedItem = activeItems.find(item => item.id === priceItemId);
   const activeNames = new Set(
     activeItems.map(item => normalizeSearch(item.name))
   );
@@ -286,7 +313,7 @@ export default function BringShoppingList() {
             {t('hero.eyebrow')}
           </span>
           <h1>{t('hero.title')}</h1>
-          <p>{t('hero.subtitle')}</p>
+          <p>{t(bringEnabled ? 'hero.subtitle' : 'hero.subtitleLocal')}</p>
           <div className="market-status-row">
             <span className={`market-status ${bringCredentials.isConnected ? 'live' : ''}`}>
               {bringCredentials.isConnected ? <Wifi size={15} /> : <WifiOff size={15} />}
@@ -313,14 +340,27 @@ export default function BringShoppingList() {
               {syncing ? t('hero.syncing') : t('hero.refreshBring')}
             </button>
           )}
-          <button
-            type="button"
-            className="market-icon-action secondary"
-            onClick={() => setIsBringModalOpen(true)}
-          >
-            {bringCredentials.isConnected ? <Smartphone size={18} /> : <Link2 size={18} />}
-            {bringCredentials.isConnected ? t('hero.connection') : t('hero.connectBring')}
-          </button>
+          {bringEnabled && (
+            <button
+              type="button"
+              className="market-icon-action secondary"
+              onClick={() => setIsBringModalOpen(true)}
+            >
+              {bringCredentials.isConnected ? <Smartphone size={18} /> : <Link2 size={18} />}
+              {bringCredentials.isConnected ? t('hero.connection') : t('hero.connectBring')}
+            </button>
+          )}
+          {canManage && (
+            <button
+              type="button"
+              className="market-icon-action secondary"
+              onClick={() => setShowOptions(value => !value)}
+              aria-expanded={showOptions}
+            >
+              <Settings2 size={18} />
+              {t('options.title')}
+            </button>
+          )}
         </div>
       </section>
 
@@ -355,9 +395,13 @@ export default function BringShoppingList() {
           </button>
         </form>
         <p className="market-search-hint">
-          {t('search.hint')}
+          {queryPrice
+            ? describePrice(queryPrice)
+            : t(bringEnabled ? 'search.hint' : 'search.hintLocal')}
         </p>
       </section>
+
+      {canManage && showOptions && <ShoppingOptions />}
 
       <section className="market-list-section">
         <div className="market-section-heading">
@@ -368,6 +412,24 @@ export default function BringShoppingList() {
           <span className="market-count">{activeItems.length}</span>
         </div>
 
+        {priceEstimatesEnabled && activeItems.length > 0 && (
+          <div className="market-estimate" role="status">
+            <strong>
+              {t('prices.total', {
+                price: formatPrice(listEstimate.totalCents, i18n.language)
+              })}
+            </strong>
+            <span>
+              {t('prices.coverage', {
+                priced: listEstimate.priced,
+                total: listEstimate.count
+              })}
+              {listEstimate.averages > 0 &&
+                ` ${t('prices.averagesUsed', { total: listEstimate.averages })}`}
+            </span>
+          </div>
+        )}
+
         {activeItems.length === 0 ? (
           <div className="market-empty">
             <span>🧺</span>
@@ -376,10 +438,17 @@ export default function BringShoppingList() {
           </div>
         ) : (
           <div className="market-active-grid">
-            {activeItems.map(item => (
+            {activeItems.map(item => {
+              const estimate = priceEstimatesEnabled
+                ? estimateGroceryItem(item, groceryPrices)
+                : null;
+              const priceText = estimate
+                ? `${estimate.source === 'average' ? '≈ ' : ''}${formatPrice(estimate.totalCents, i18n.language)}`
+                : t('prices.add');
+              return (
+              <div key={item.id} className="market-active-entry">
               <button
                 type="button"
-                key={item.id}
                 className="market-active-item"
                 onClick={event => toggleShoppingInCart(item.id, event)}
               >
@@ -390,8 +459,32 @@ export default function BringShoppingList() {
                 </span>
                 <span className="market-check"><Check size={17} /></span>
               </button>
-            ))}
+              {priceEstimatesEnabled && canManage && (
+                <button
+                  type="button"
+                  className={`market-price-chip ${estimate?.source || 'none'}`}
+                  onClick={() => setPriceItemId(item.id)}
+                  title={describePrice(estimate)}
+                  aria-label={t('prices.chipAria', { name: item.name, price: priceText })}
+                >
+                  {priceText}
+                </button>
+              )}
+              {priceEstimatesEnabled && !canManage && estimate && (
+                <span className={`market-price-chip ${estimate.source}`}>{priceText}</span>
+              )}
+              </div>
+              );
+            })}
           </div>
+        )}
+
+        {priceEstimatesEnabled && canManage && pricedItem && (
+          <PriceEditor
+            key={pricedItem.id}
+            name={pricedItem.name}
+            onClose={() => setPriceItemId('')}
+          />
         )}
 
         {recentItems.length > 0 && (
@@ -426,6 +519,8 @@ export default function BringShoppingList() {
           </div>
         )}
       </section>
+
+      {priceEstimatesEnabled && canManage && <PriceBook />}
 
       <section className="market-catalog-section">
         <div className="market-section-heading catalog-heading">

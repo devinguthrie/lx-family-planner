@@ -19,6 +19,8 @@ import EventReminderPicker from './Calendar/EventReminderPicker';
 import EventAudiencePicker from './Calendar/EventAudiencePicker';
 import { useViewportScrollLock } from '../hooks/useViewportScrollLock';
 import { useVisualViewportDialog } from '../hooks/useVisualViewportDialog';
+import { findGroceryPrice } from '../../shared/groceryPrices.js';
+import { usePriceDescription } from './Shopping/GroceryPrices';
 
 function addLocalDays(value, days) {
   const date = new Date(`${value}T12:00:00`);
@@ -31,12 +33,14 @@ function addLocalDays(value, days) {
 }
 
 export default function QuickAddModal() {
+  const describePrice = usePriceDescription();
   const {
     isQuickAddOpen, setIsQuickAddOpen,
     quickAddDefaultType, setQuickAddDefaultType,
     quickAddEventPreset, setQuickAddEventPreset,
     members, activeMemberId, activeMember, familyRelationships,
-    addEvent, addShoppingItem, addTask, addNote
+    addEvent, addShoppingItem, addTask, addNote,
+    groceryPrices, shoppingSettings
   } = useFamily();
   const { t } = useTranslation('profile');
   const backdropRef = useRef(null);
@@ -68,7 +72,7 @@ export default function QuickAddModal() {
   
   // Shopping specific
   const [category, setCategory] = useState('Obst & Gemüse');
-  const [quantity, setQuantity] = useState('1 Stk');
+  const [quantity, setQuantity] = useState('1x');
   
   // Task specific
   const [stars, setStars] = useState(10);
@@ -110,6 +114,10 @@ export default function QuickAddModal() {
   ]);
 
   if (!isQuickAddOpen) return null;
+
+  const shoppingPrice = type === 'shopping' && shoppingSettings.priceEstimatesEnabled
+    ? findGroceryPrice(title, groceryPrices)
+    : null;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -366,6 +374,10 @@ export default function QuickAddModal() {
                 <input type="text" className="form-input" value={quantity} onChange={e => setQuantity(e.target.value)} />
               </div>
             </div>
+          )}
+
+          {shoppingPrice && (
+            <p className="market-search-hint">{describePrice(shoppingPrice)}</p>
           )}
 
           {/* Task Fields */}

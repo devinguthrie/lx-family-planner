@@ -10,7 +10,7 @@ import {
 
 export default function CookingModeModal({ recipe, onClose }) {
   const { t } = useTranslation('meals');
-  const { addMealIngredientsToShopping, showToast } = useFamily();
+  const { addMealIngredientsToShopping, shoppingSettings, showToast } = useFamily();
 
   if (!recipe) return null;
 
@@ -233,7 +233,9 @@ export default function CookingModeModal({ recipe, onClose }) {
                 style={{ padding: '4px 10px', fontSize: '0.8rem', color: '#059669', borderColor: '#059669' }}
                 onClick={handleAddAllToShopping}
               >
-                {t('cookingMode.ingredients.addToList')}
+                {t(shoppingSettings.bringEnabled
+                  ? 'cookingMode.ingredients.addToList'
+                  : 'cookingMode.ingredients.addToShoppingList')}
               </button>
             </div>
 

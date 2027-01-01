@@ -3,6 +3,7 @@
     "eyebrow": "家庭市场",
     "title": "家里缺什么？",
     "subtitle": "浏览完整的 Bring! 商品库，或添加自己的商品。",
+    "subtitleLocal": "浏览常用商品，或添加自己的商品。",
     "statusLive": "与“{{listName}}”实时同步",
     "statusLocal": "本地家庭清单",
     "catalogItems": "{{total}}个标准商品",
@@ -16,7 +17,8 @@
     "searchAria": "搜索商品或新建一个",
     "quantityLabel": "数量",
     "quantityAria": "数量或备注",
-    "hint": "没找到？你输入的内容将作为你的自有 Bring! 商品添加。"
+    "hint": "没找到？你输入的内容将作为你的自有 Bring! 商品添加。",
+    "hintLocal": "没找到？你输入的内容将作为你的自有商品添加。"
   },
   "list": {
     "kicker": "你的清单",
@@ -38,6 +40,38 @@
     "onList": "在清单上",
     "noResultsTitle": "商品库中没有匹配——没关系。",
     "noResultsHint": "用添加功能把{{query}}创建为你的自有商品。"
+  },
+  "options": {
+    "title": "清单选项",
+    "bringLabel": "使用 Bring!",
+    "bringHint": "关闭后会隐藏 Bring!，并且不会向其发送任何请求。已保存的连接会保留。",
+    "pricesLabel": "估算价格（美元）",
+    "pricesHint": "优先使用你保存的价格，否则使用粗略的美国平均价。",
+    "storeLabel": "商店",
+    "storePlaceholder": "例如 WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/磅",
+    "averageWest": "美国西部平均价，{{month}}：{{price}}",
+    "averageUs": "美国平均价，{{month}}：{{price}}",
+    "savedAt": "{{store}}：{{price}}，{{date}} 核对",
+    "yourStore": "你的商店",
+    "editTitle": "{{name}} 的价格",
+    "priceLabel": "价格",
+    "unitLabel": "计价方式",
+    "unitEach": "每件",
+    "unitPound": "每磅",
+    "add": "添加价格",
+    "chipAria": "修改 {{name}} 的价格：{{price}}",
+    "total": "预估 {{price}}",
+    "coverage": "{{total}} 件商品中有 {{priced}} 件有价格。",
+    "averagesUsed": "其中 {{total}} 件使用平均价。按磅计价的商品，数量 1 按 1 磅计算。",
+    "bookTitle": "你的价格（{{count}}）",
+    "bulkLabel": "一次添加多个价格，每行一件商品",
+    "bulkRejected": "无法识别的行数：{{count}}。请按“Milk 3.48”的格式填写。",
+    "bulkSave": "保存价格",
+    "before": "之前 {{price}}",
+    "deleteAria": "删除 {{name}} 的价格"
   },
   "accountModal": {
     "eyebrow": "可选集成",

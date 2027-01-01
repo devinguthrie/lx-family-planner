@@ -6,6 +6,8 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md)
 
 ## [Unreleased]
 
+- Add a Bring! switch to the shopping list options. When off, Bring! is hidden everywhere and the server makes no requests to it.
+- Add optional price estimates (US dollars) to the shopping list with a price book of your own prices and a list total. Items without a saved price can use public U.S. Bureau of Labor Statistics averages.
 - Add a dark mode switch (off, on or automatic) to the design picker. It is saved per device and shows a matching dark design without changing the design chosen in the profile.
 - Add repeating waste pickups (weekly, every two or four weeks) directly in the waste calendar. Dates stay individually editable for holidays, and a whole series can be removed at once.
 

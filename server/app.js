@@ -51,7 +51,12 @@ import { PRODUCT_NAME } from '../shared/brand.js';
 import { shoppingItemIcon } from '../shared/shoppingItemIcons.js';
 import { normalizeSchoolSubjectColors } from '../shared/schoolSubjectColors.js';
 import { normalizeSchoolTimetable, resolveSchoolLesson } from '../shared/schoolTimetable.js';
-import { loadBringCatalog } from './bringCatalog.js';
+import { builtInCatalog, loadBringCatalog } from './bringCatalog.js';
+import {
+  groceryPriceKey,
+  mergeGroceryPrice,
+  shoppingSettings
+} from '../shared/groceryPrices.js';
 import {
   calDavRequest,
   fetchCalDavEvents,
@@ -417,7 +422,8 @@ const ADULT_MANAGED_RESOURCES = new Set([
   'familyMissions',
   'familyContacts',
   'familySettings',
-  'kidProfiles'
+  'kidProfiles',
+  'groceryPrices'
 ]);
 const PROTECTED_TASK_FIELDS = new Set([
   'completed',
@@ -3333,7 +3339,9 @@ async function provisionBundledNextcloudForFamily(
 }
 
 function integrationStatus(familyId, member = null) {
-  const bring = getIntegration(familyId, 'bring');
+  const bring = bringEnabled(familyId)
+    ? getIntegration(familyId, 'bring')
+    : null;
   const gotify = getIntegration(familyId, 'gotify');
   const ntfy = getIntegration(familyId, 'ntfy');
   const homeAssistant = getIntegration(familyId, 'home-assistant');
@@ -4895,6 +4903,9 @@ function sanitizeFamilyLifeRecord(req, type, value, existing = null) {
         : Array.isArray(existing?.disabledModules)
           ? existing.disabledModules
           : [],
+      shopping: shoppingSettings(
+        Object.hasOwn(input, 'shopping') ? input : existing
+      ),
       schoolTimetable: normalizeSchoolTimetable(Object.hasOwn(input, 'schoolTimetable') ? input.schoolTimetable : existing?.schoolTimetable),
       emergencyTitle: cleanText(
         input.emergencyTitle,
@@ -4954,6 +4965,20 @@ function isWithinTimeWindow(start, end, date = new Date()) {
     : from < until
       ? current >= from && current < until
       : current >= from || current < until;
+}
+
+function bringEnabled(familyId) {
+  return shoppingSettings(
+    getRecord(familyId, 'familySettings', 'family-settings')
+  ).bringEnabled;
+}
+
+function requireBringEnabled(req, res, next) {
+  if (bringEnabled(req.session.familyId)) return next();
+  return res.status(409).json({
+    success: false,
+    error: translate('errors.bringDisabled')
+  });
 }
 
 async function fetchBringClient(familyId) {
@@ -5777,6 +5802,7 @@ export function createApp() {
         : 0;
       for (const integration of integrations) {
         if (isReadOnlyDemoFamily(integration.familyId)) continue;
+        if (!bringEnabled(integration.familyId)) continue;
         try {
           const deadline = Date.now() + BRING_SYNC_TIMEOUT_MS;
           const sync = (async () => {
@@ -5787,7 +5813,10 @@ export function createApp() {
               throw new Error('Bring!-Synchronisierung hat zu lange gedauert.');
             }
             const currentIntegration = getIntegration(integration.familyId, 'bring');
-            if (!sameBringIntegration(activeIntegration, currentIntegration)) {
+            if (
+              !bringEnabled(integration.familyId) ||
+              !sameBringIntegration(activeIntegration, currentIntegration)
+            ) {
               return false;
             }
             if (bringRecordsNeedRefresh(integration.familyId, response)) {
@@ -8472,6 +8501,12 @@ export function createApp() {
     if (req.params.type === 'notes') {
       input = { ...input, visibility: input.visibility === 'adults' ? 'adults' : 'family', icon: cleanText(input.icon, '', 24) };
     }
+    if (req.params.type === 'groceryPrices') {
+      return res.status(405).json({
+        success: false,
+        error: translate('errors.groceryPriceInvalid')
+      });
+    }
     if (req.params.type === 'pocketMoneyTransactions') {
       return res.status(405).json({
         success: false,
@@ -8594,6 +8629,12 @@ export function createApp() {
 
   app.patch('/api/resources/:type/:id', requireAuth, requireResourceManager, async (req, res) => {
     if (rejectPetChatAccess(req, res)) return;
+    if (req.params.type === 'groceryPrices') {
+      return res.status(405).json({
+        success: false,
+        error: translate('errors.groceryPriceInvalid')
+      });
+    }
     let existingEvent = null;
     let existingTrashEvent = null;
     if (req.params.type === 'events') {
@@ -11578,13 +11619,42 @@ export function createApp() {
     }
   );
 
-  app.get('/api/integrations/bring/catalog', requireAuth, async (_req, res) => {
-    const catalog = await loadBringCatalog(APP_LOCALE);
-    res.set('Cache-Control', 'private, max-age=21600');
+  app.put('/api/grocery-prices', requireAuth, requireAdult, (req, res) => {
+    const input = Array.isArray(req.body?.prices) ? req.body.prices : [];
+    const merged = new Map();
+    const familyId = req.session.familyId;
+    const valid = input.length > 0 && input.length <= 200 && input.every(entry => {
+      const key = groceryPriceKey(entry?.name);
+      const id = `price-${key.replace(/ /g, '-')}`;
+      const record = mergeGroceryPrice(
+        getRecord(familyId, 'groceryPrices', id),
+        entry
+      );
+      if (record) merged.set(record.id, record);
+      return Boolean(record);
+    });
+    if (!valid) {
+      return res.status(400).json({
+        success: false,
+        error: translate('errors.groceryPriceInvalid')
+      });
+    }
+    const records = upsertRecords(familyId, 'groceryPrices', [...merged.values()]);
+    publishFamilyChange(familyId, 'groceryPrices');
+    res.json({ success: true, records, version: getFamilyVersion(familyId) });
+  });
+
+  app.get('/api/integrations/bring/catalog', requireAuth, async (req, res) => {
+    const enabled = bringEnabled(req.session.familyId);
+    const catalog = enabled
+      ? await loadBringCatalog(APP_LOCALE)
+      : builtInCatalog(APP_LOCALE);
+    // The answer changes as soon as the Bring! switch is used.
+    res.set('Cache-Control', 'private, no-cache');
     res.json({ success: true, catalog });
   });
 
-  app.post('/api/integrations/bring/login', requireAuth, requireAdult, async (req, res) => {
+  app.post('/api/integrations/bring/login', requireAuth, requireAdult, requireBringEnabled, async (req, res) => {
     const email = requireText(req.body?.email, translate('fields.email'), 180);
     const password = requireText(req.body?.password, translate('fields.password'), 300);
     const client = new BringApi({ mail: email, password });
@@ -11613,7 +11683,7 @@ export function createApp() {
     res.json({ success: true, connectionToken, lists });
   });
 
-  app.post('/api/integrations/bring/connect', requireAuth, requireAdult, async (req, res) => {
+  app.post('/api/integrations/bring/connect', requireAuth, requireAdult, requireBringEnabled, async (req, res) => {
     const connectionToken = requireText(
       req.body?.connectionToken,
       translate('fields.connection'),
@@ -11650,7 +11720,7 @@ export function createApp() {
     });
   });
 
-  app.post('/api/integrations/bring/sync', requireAuth, async (req, res) => {
+  app.post('/api/integrations/bring/sync', requireAuth, requireBringEnabled, async (req, res) => {
     const { client, integration } = await fetchBringClient(req.session.familyId);
     const bringResponse = await client.getItems(integration.config.listUuid);
     const records = applyBringRecords(req.session.familyId, bringResponse);
@@ -11661,7 +11731,7 @@ export function createApp() {
     });
   });
 
-  app.post('/api/integrations/bring/items', requireAuth, async (req, res) => {
+  app.post('/api/integrations/bring/items', requireAuth, requireBringEnabled, async (req, res) => {
     const requestedItems = Array.isArray(req.body?.items)
       ? req.body.items
       : [req.body];
@@ -11711,7 +11781,7 @@ export function createApp() {
     });
   });
 
-  app.post('/api/integrations/bring/items/toggle', requireAuth, async (req, res) => {
+  app.post('/api/integrations/bring/items/toggle', requireAuth, requireBringEnabled, async (req, res) => {
     const name = requireText(req.body?.name, translate('fields.item'), 160);
     const specification = cleanText(
       req.body?.specification || req.body?.quantity,

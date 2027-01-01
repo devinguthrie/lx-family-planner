@@ -46,7 +46,8 @@ const RECORD_TYPES = new Set([
   'familyMissions',
   'familyContacts',
   'familySettings',
-  'kidProfiles'
+  'kidProfiles',
+  'groceryPrices'
 ]);
 
 const database = new DatabaseSync(DATABASE_FILE);

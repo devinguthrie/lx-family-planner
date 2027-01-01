@@ -44,6 +44,7 @@ import { mealBelongsToWeek, weekStartFor } from '../utils/mealPlanWeek.js';
 import { birthdayEventsForMembers } from '../../shared/birthdays.js';
 import { expandCalendarEventSeries } from '../../shared/calendarRecurrence.js';
 import { shoppingItemIcon } from '../../shared/shoppingItemIcons.js';
+import { shoppingSettings } from '../../shared/groceryPrices.js';
 import {
   DEFAULT_PUBLIC_ACCESS,
   EMPTY_INTEGRATIONS,
@@ -881,6 +882,14 @@ export function FamilyProvider({ children }) {
     versionRef.current = Number(data.version || versionRef.current);
     return data.records;
   }, []);
+
+  const shopping = useMemo(
+    () => shoppingSettings(resources.familySettings[0]),
+    [resources.familySettings]
+  );
+  const bringConnected = Boolean(
+    shopping.bringEnabled && integrations.bring?.connected
+  );
 
   const applyShoppingRecords = useCallback(data => {
     const records = Array.isArray(data?.records) ? data.records : [];
@@ -1748,7 +1757,7 @@ export function FamilyProvider({ children }) {
 
   const addShoppingItem = useCallback(item =>
     withActionError(async () => {
-      if (integrations.bring?.connected) {
+      if (bringConnected) {
         const data = await apiRequest('/api/integrations/bring/items', {
           method: 'POST',
           body: JSON.stringify({
@@ -1793,7 +1802,7 @@ export function FamilyProvider({ children }) {
       activeHouseholdState,
       applyShoppingRecords,
       createResource,
-      integrations.bring?.connected,
+      bringConnected,
       showToast,
       withActionError
     ]);
@@ -1813,7 +1822,7 @@ export function FamilyProvider({ children }) {
     event?.stopPropagation();
     const item = resources.shoppingItems.find(entry => entry.id === itemId);
     if (!item) return null;
-    if (item.source === 'bring' && integrations.bring?.connected) {
+    if (item.source === 'bring' && bringConnected) {
       return withActionError(async () => {
         const data = await apiRequest('/api/integrations/bring/items/toggle', {
           method: 'POST',
@@ -1836,7 +1845,7 @@ export function FamilyProvider({ children }) {
     );
   }, [
     applyShoppingRecords,
-    integrations.bring?.connected,
+    bringConnected,
     patchResource,
     resources.shoppingItems,
     withActionError
@@ -1867,7 +1876,7 @@ export function FamilyProvider({ children }) {
     const cleanIngredients = (ingredients || []).filter(Boolean);
     if (!cleanIngredients.length) return;
 
-    if (integrations.bring?.connected) {
+    if (bringConnected) {
       await withActionError(async () => {
         const data = await apiRequest('/api/integrations/bring/items', {
           method: 'POST',
@@ -1915,7 +1924,7 @@ export function FamilyProvider({ children }) {
     activeHouseholdState,
     applyShoppingRecords,
     bulkCreateResources,
-    integrations.bring?.connected,
+    bringConnected,
     showToast,
     withActionError
   ]);
@@ -2463,6 +2472,57 @@ export function FamilyProvider({ children }) {
       withActionError
     ]);
 
+  const updateShoppingSettings = useCallback(changes =>
+    withActionError(async () => {
+      const next = { ...shopping, ...changes };
+      const existing = resources.familySettings[0];
+      if (existing) {
+        await patchResource('familySettings', existing.id, { shopping: next });
+      } else {
+        await createResource('familySettings', {
+          id: 'family-settings',
+          shopping: next
+        });
+      }
+      // A stored Bring! account becomes visible again once it is switched on.
+      if (changes.bringEnabled) await refreshBootstrap({ silent: true });
+      return true;
+    }, i18n.t('context:errors.entryUpdateFailed')), [
+      createResource,
+      patchResource,
+      refreshBootstrap,
+      resources.familySettings,
+      shopping,
+      withActionError
+    ]);
+
+  const saveGroceryPrices = useCallback(prices =>
+    withActionError(async () => {
+      const data = await apiRequest('/api/grocery-prices', {
+        method: 'PUT',
+        body: JSON.stringify({ prices })
+      });
+      const savedIds = new Set(data.records.map(record => record.id));
+      setResources(previous => ({
+        ...previous,
+        groceryPrices: [
+          ...data.records,
+          ...previous.groceryPrices.filter(record => !savedIds.has(record.id))
+        ]
+      }));
+      versionRef.current = Number(data.version || versionRef.current);
+      return data.records;
+    }, i18n.t('context:errors.entrySaveFailed')), [withActionError]);
+
+  const deleteGroceryPrice = useCallback(id =>
+    withActionError(async () => {
+      await removeResource('groceryPrices', id);
+      return true;
+    }, i18n.t('context:errors.entryDeleteFailed')), [
+      removeResource,
+      withActionError
+    ]);
+
   const connectBringLogin = useCallback((email, password) =>
     apiRequest('/api/integrations/bring/login', {
       method: 'POST',
@@ -2470,13 +2530,14 @@ export function FamilyProvider({ children }) {
     }), []);
 
   const fetchBringCatalog = useCallback(async ({ force = false } = {}) => {
-    if (!force && bringCatalog.total > 0) return bringCatalog;
+    const cachedFor = bringCatalog.bringEnabled === shopping.bringEnabled;
+    if (!force && cachedFor && bringCatalog.total > 0) return bringCatalog;
     return withActionError(async () => {
       const data = await apiRequest('/api/integrations/bring/catalog');
-      setBringCatalog(data.catalog);
+      setBringCatalog({ ...data.catalog, bringEnabled: shopping.bringEnabled });
       return data.catalog;
     }, i18n.t('context:errors.bringCatalogLoadFailed'));
-  }, [bringCatalog, withActionError]);
+  }, [bringCatalog, shopping.bringEnabled, withActionError]);
 
   const completeBringConnection = useCallback(async payload => {
     const data = await apiRequest('/api/integrations/bring/connect', {
@@ -3549,8 +3610,8 @@ export function FamilyProvider({ children }) {
     mail: integrations.bring?.email || '',
     listUuid: integrations.bring?.listUuid || '',
     listName: integrations.bring?.listName || '',
-    isConnected: Boolean(integrations.bring?.connected)
-  }), [integrations.bring]);
+    isConnected: bringConnected
+  }), [bringConnected, integrations.bring]);
 
   const currentFamily = familyAccount;
   const activeFamilyId = familyAccount?.id || '';
@@ -3669,6 +3730,11 @@ export function FamilyProvider({ children }) {
     markNotificationRead,
     markAllNotificationsRead,
     shoppingItems: resources.shoppingItems,
+    shoppingSettings: shopping,
+    updateShoppingSettings,
+    groceryPrices: resources.groceryPrices,
+    saveGroceryPrices,
+    deleteGroceryPrice,
     toggleShoppingSelected,
     toggleShoppingInCart,
     addShoppingItem,

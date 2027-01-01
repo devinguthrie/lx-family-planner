@@ -23,6 +23,7 @@ import {
 } from '../constants/roles';
 import { taskIsAvailableToMember } from '../../shared/taskAssignments.js';
 import { taskIsVisibleOnDate } from '../../shared/taskVisibility.js';
+import { shoppingSettings } from '../../shared/groceryPrices.js';
 
 /**
  * Builds the visible navigation tabs based on the active member's role and
@@ -85,7 +86,11 @@ export function useNavigationTabs() {
     { id: 'trash', label: t('navigation.trash'), icon: Trash2 },
     {
       id: 'shopping',
-      label: t('navigation.shopping'),
+      label: t(
+        shoppingSettings(familySettings[0]).bringEnabled
+          ? 'navigation.shopping'
+          : 'navigation.shoppingList'
+      ),
       icon: ShoppingBag,
       badge: shoppingCount > 0 ? shoppingCount : null
     },

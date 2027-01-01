@@ -3,6 +3,7 @@
     "eyebrow": "Familienmarkt",
     "title": "Was fehlt zu Hause?",
     "subtitle": "Durchsuche den vollständigen deutschen Bring!-Katalog oder füge einen ganz eigenen Artikel hinzu.",
+    "subtitleLocal": "Durchsuche die Standardartikel oder füge einen ganz eigenen Artikel hinzu.",
     "statusLive": "Live mit „{{listName}}“",
     "statusLocal": "Lokale Familienliste",
     "catalogItems": "{{total}} Standardartikel",
@@ -16,7 +17,8 @@
     "searchAria": "Artikel suchen oder neu anlegen",
     "quantityLabel": "Menge",
     "quantityAria": "Menge oder Hinweis",
-    "hint": "Nicht gefunden? Der eingegebene Begriff wird als eigener Bring!-Artikel angelegt."
+    "hint": "Nicht gefunden? Der eingegebene Begriff wird als eigener Bring!-Artikel angelegt.",
+    "hintLocal": "Nicht gefunden? Der eingegebene Begriff wird als eigener Artikel angelegt."
   },
   "list": {
     "kicker": "Euer Zettel",
@@ -38,6 +40,38 @@
     "onList": "Auf Liste",
     "noResultsTitle": "Kein Katalogtreffer – aber kein Problem.",
     "noResultsHint": "Mit „Hinzufügen“ legst du „{{query}}“ als eigenen Artikel an."
+  },
+  "options": {
+    "title": "Listenoptionen",
+    "bringLabel": "Bring! verwenden",
+    "bringHint": "Ausgeschaltet verschwindet Bring! und es werden keine Anfragen an Bring! gesendet. Eine gespeicherte Verbindung bleibt erhalten.",
+    "pricesLabel": "Preise schätzen (US-Dollar)",
+    "pricesHint": "Nutzt zuerst deine gespeicherten Preise und sonst grobe US-Durchschnittswerte.",
+    "storeLabel": "Geschäft",
+    "storePlaceholder": "z. B. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "Durchschnitt im Westen der USA, {{month}}: {{price}}",
+    "averageUs": "US-Durchschnitt, {{month}}: {{price}}",
+    "savedAt": "{{store}}: {{price}}, geprüft am {{date}}",
+    "yourStore": "Dein Geschäft",
+    "editTitle": "Preis für {{name}}",
+    "priceLabel": "Preis",
+    "unitLabel": "Preis gilt für",
+    "unitEach": "pro Stück",
+    "unitPound": "pro lb",
+    "add": "Preis eintragen",
+    "chipAria": "Preis für {{name}} ändern: {{price}}",
+    "total": "Geschätzt {{price}}",
+    "coverage": "{{priced}} von {{total}} Artikeln mit Preis.",
+    "averagesUsed": "{{total}} davon Durchschnittswerte. Artikel mit Preis pro lb zählen 1 als 1 lb.",
+    "bookTitle": "Deine Preise ({{count}})",
+    "bulkLabel": "Mehrere Preise auf einmal, ein Artikel pro Zeile",
+    "bulkRejected": "Nicht verstandene Zeilen: {{count}}. Bitte als „Milk 3.48“ schreiben.",
+    "bulkSave": "Preise speichern",
+    "before": "vorher {{price}}",
+    "deleteAria": "Preis für {{name}} löschen"
   },
   "accountModal": {
     "eyebrow": "Optionale Integration",

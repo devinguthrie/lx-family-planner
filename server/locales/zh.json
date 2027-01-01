@@ -251,6 +251,8 @@
     "bringLoginExpired": "Bring! 登录已过期，请重新登录。",
     "bringItemCount": "请传输 1 到 50 个商品。",
     "bringNotConnected": "尚未连接 Bring!。",
+    "bringDisabled": "Bring! 已在清单选项中关闭。",
+    "groceryPriceInvalid": "请输入商品名称和 0.01 至 1000 美元之间的价格。",
     "agentApiDisabled": "未启用智能体接口。",
     "unauthorized": "未授权。",
     "familyIdHeaderRequired": "需要有效的 x-family-id。",

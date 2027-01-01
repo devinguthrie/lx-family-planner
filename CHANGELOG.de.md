@@ -4,6 +4,8 @@ Alle wichtigen Änderungen am LX Family Planner werden hier festgehalten.
 
 ## [Unveröffentlicht]
 
+- Bring!-Schalter in den Optionen der Einkaufsliste. Ausgeschaltet ist Bring! überall ausgeblendet und der Server sendet keine Anfragen dorthin.
+- Optionale Preisschätzung (US-Dollar) für die Einkaufsliste mit eigenem Preisbuch und Gesamtsumme. Artikel ohne gespeicherten Preis können öffentliche Durchschnittswerte des U.S. Bureau of Labor Statistics nutzen.
 - Dunkelmodus (aus, an oder automatisch) in der Designauswahl. Er gilt je Gerät und zeigt ein passendes dunkles Design, ohne das im Profil gewählte Design zu ändern.
 - Wiederkehrende Abholungen (wöchentlich, alle zwei oder vier Wochen) direkt im Müllkalender anlegen. Termine bleiben für Feiertage einzeln änderbar, und eine ganze Serie lässt sich auf einmal entfernen.
 

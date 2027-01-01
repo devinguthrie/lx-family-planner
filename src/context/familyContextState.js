@@ -27,7 +27,8 @@ export const EMPTY_RESOURCES = {
   familyMissions: [],
   familyContacts: [],
   familySettings: [],
-  kidProfiles: []
+  kidProfiles: [],
+  groceryPrices: []
 };
 
 export const EMPTY_INTEGRATIONS = {

@@ -25590,3 +25590,201 @@ body:has(.modal-backdrop) .problem-report-launcher {
       var(--hero-end)
     );
 }
+
+/* Shopping list: options, price estimates and price book */
+.market-options {
+  display: grid;
+  gap: 14px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+
+.market-options h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.market-options label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.market-options input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--primary);
+}
+
+.market-options label span {
+  display: grid;
+  gap: 2px;
+}
+
+.market-options small,
+.market-price-book small,
+.market-price-editor small,
+.market-estimate span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.market-options form,
+.market-price-editor > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+:is(.market-options form, .market-price-editor, .market-price-book form)
+  :is(input, select, textarea) {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-main);
+  background: var(--field-bg);
+  font: inherit;
+}
+
+.market-options form input {
+  flex: 1 1 200px;
+}
+
+.market-price-editor input {
+  width: 110px;
+}
+
+:is(.market-options form, .market-price-editor, .market-price-book form) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--on-primary);
+  background: var(--primary);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+:is(.market-options form, .market-price-editor, .market-price-book form)
+  button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.market-price-editor button.quiet {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.market-active-entry {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.market-price-chip {
+  justify-self: end;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-main);
+  background: var(--bg-subtle);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+button.market-price-chip {
+  cursor: pointer;
+}
+
+.market-price-chip:is(.average, .none) {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.market-estimate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  margin-bottom: 16px;
+  color: var(--text-main);
+}
+
+.market-estimate strong {
+  font-size: 1.25rem;
+}
+
+.market-price-editor {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 17px;
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.market-price-book form {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+  margin-top: 16px;
+}
+
+.market-price-book textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.market-price-book p {
+  margin: 0;
+  color: var(--text-main);
+}
+
+.market-price-book ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.market-price-book li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+}
+
+.market-price-book li span {
+  display: grid;
+}
+
+.market-price-book li button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+}

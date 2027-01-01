@@ -251,6 +251,8 @@
     "bringLoginExpired": "De Bring!-login is verlopen. Log opnieuw in.",
     "bringItemCount": "Breng tussen één en 50 items over.",
     "bringNotConnected": "Bring! is nog niet verbonden.",
+    "bringDisabled": "Bring! is uitgeschakeld in de lijstopties.",
+    "groceryPriceInvalid": "Voer een item en een prijs tussen $ 0,01 en $ 1.000 in.",
     "agentApiDisabled": "De agent-interface is niet ingeschakeld.",
     "unauthorized": "Niet geautoriseerd.",
     "familyIdHeaderRequired": "Een geldige x-family-id is vereist.",

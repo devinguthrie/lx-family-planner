@@ -3,6 +3,7 @@
     "eyebrow": "Gezinsmarkt",
     "title": "Wat ontbreekt er thuis?",
     "subtitle": "Blader door de volledige Bring!-catalogus of voeg een eigen item toe.",
+    "subtitleLocal": "Blader door de standaarditems of voeg een eigen item toe.",
     "statusLive": "Live met \"{{listName}}\"",
     "statusLocal": "Lokale gezinslijst",
     "catalogItems": "{{total}} standaarditems",
@@ -16,7 +17,8 @@
     "searchAria": "Zoek naar een item of maak een nieuw item aan",
     "quantityLabel": "Hoeveelheid",
     "quantityAria": "Hoeveelheid of notitie",
-    "hint": "Niet gevonden? De ingevoerde term wordt als eigen Bring!-item toegevoegd."
+    "hint": "Niet gevonden? De ingevoerde term wordt als eigen Bring!-item toegevoegd.",
+    "hintLocal": "Niet gevonden? De ingevoerde term wordt als eigen item toegevoegd."
   },
   "list": {
     "kicker": "Jouw lijst",
@@ -38,6 +40,38 @@
     "onList": "Op de lijst",
     "noResultsTitle": "Geen catalogustreffer – geen probleem.",
     "noResultsHint": "Gebruik \"Toevoegen\" om \"{{query}}\" als eigen item aan te maken."
+  },
+  "options": {
+    "title": "Lijstopties",
+    "bringLabel": "Bring! gebruiken",
+    "bringHint": "Als dit uit staat, is Bring! verborgen en worden er geen verzoeken naar Bring! gestuurd. Een opgeslagen koppeling blijft bewaard.",
+    "pricesLabel": "Prijzen schatten (Amerikaanse dollars)",
+    "pricesHint": "Gebruikt eerst je opgeslagen prijzen en anders ruwe Amerikaanse gemiddelden.",
+    "storeLabel": "Winkel",
+    "storePlaceholder": "bijv. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "Gemiddelde in het westen van de VS, {{month}}: {{price}}",
+    "averageUs": "Gemiddelde in de VS, {{month}}: {{price}}",
+    "savedAt": "{{store}}: {{price}}, gecontroleerd op {{date}}",
+    "yourStore": "Jouw winkel",
+    "editTitle": "Prijs van {{name}}",
+    "priceLabel": "Prijs",
+    "unitLabel": "Prijs geldt",
+    "unitEach": "per stuk",
+    "unitPound": "per lb",
+    "add": "Prijs toevoegen",
+    "chipAria": "Prijs van {{name}} wijzigen: {{price}}",
+    "total": "Geschat {{price}}",
+    "coverage": "{{priced}} van {{total}} items hebben een prijs.",
+    "averagesUsed": "{{total}} gebruiken gemiddelden. Bij items per lb telt 1 als 1 lb.",
+    "bookTitle": "Jouw prijzen ({{count}})",
+    "bulkLabel": "Voeg meerdere prijzen tegelijk toe, één item per regel",
+    "bulkRejected": "Niet begrepen regels: {{count}}. Schrijf ze als “Milk 3.48”.",
+    "bulkSave": "Prijzen opslaan",
+    "before": "was {{price}}",
+    "deleteAria": "Prijs van {{name}} verwijderen"
   },
   "accountModal": {
     "eyebrow": "Optionele integratie",

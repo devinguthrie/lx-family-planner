@@ -185,6 +185,7 @@
     "ingredients": {
       "title": "食材（{{count}}）",
       "addToList": "🛒 加入 Bring! 清单",
+      "addToShoppingList": "🛒 加入购物清单",
       "addedTitle": "🛒 食材已添加",
       "addedBody_one": "“{{title}}”的{{count}}种食材已加入购物清单！",
       "addedBody_other": "“{{title}}”的{{count}}种食材已加入购物清单！"

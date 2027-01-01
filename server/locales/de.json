@@ -251,6 +251,8 @@
     "bringLoginExpired": "Die Bring!-Anmeldung ist abgelaufen. Bitte erneut anmelden.",
     "bringItemCount": "Bitte zwischen einem und 50 Artikeln übertragen.",
     "bringNotConnected": "Bring! ist noch nicht verbunden.",
+    "bringDisabled": "Bring! ist in den Listenoptionen ausgeschaltet.",
+    "groceryPriceInvalid": "Bitte gib einen Artikel und einen Preis zwischen 0,01 $ und 1.000 $ an.",
     "agentApiDisabled": "Die Agent-Schnittstelle ist nicht aktiviert.",
     "unauthorized": "Nicht autorisiert.",
     "familyIdHeaderRequired": "Eine gültige x-family-id wird benötigt.",

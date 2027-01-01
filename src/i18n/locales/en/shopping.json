@@ -3,6 +3,7 @@
     "eyebrow": "Family market",
     "title": "What's missing at home?",
     "subtitle": "Browse the full Bring! catalog or add an item of your own.",
+    "subtitleLocal": "Browse the standard items or add an item of your own.",
     "statusLive": "Live with “{{listName}}”",
     "statusLocal": "Local family list",
     "catalogItems": "{{total}} standard items",
@@ -16,7 +17,8 @@
     "searchAria": "Search for an item or create a new one",
     "quantityLabel": "Quantity",
     "quantityAria": "Quantity or note",
-    "hint": "Not found? The term you entered will be added as your own Bring! item."
+    "hint": "Not found? The term you entered will be added as your own Bring! item.",
+    "hintLocal": "Not found? The term you entered will be added as your own item."
   },
   "list": {
     "kicker": "Your list",
@@ -38,6 +40,38 @@
     "onList": "On the list",
     "noResultsTitle": "No catalog match – no problem.",
     "noResultsHint": "Use “Add” to create “{{query}}” as your own item."
+  },
+  "options": {
+    "title": "List options",
+    "bringLabel": "Use Bring!",
+    "bringHint": "When off, Bring! is hidden and nothing is requested from it. A saved connection is kept.",
+    "pricesLabel": "Estimate prices (US dollars)",
+    "pricesHint": "Uses the prices you saved first, otherwise rough US averages.",
+    "storeLabel": "Store",
+    "storePlaceholder": "e.g. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "US West average, {{month}}: {{price}}",
+    "averageUs": "US average, {{month}}: {{price}}",
+    "savedAt": "{{store}}: {{price}}, checked {{date}}",
+    "yourStore": "Your store",
+    "editTitle": "Price for {{name}}",
+    "priceLabel": "Price",
+    "unitLabel": "Price is for",
+    "unitEach": "each",
+    "unitPound": "per lb",
+    "add": "Add price",
+    "chipAria": "Change price for {{name}}: {{price}}",
+    "total": "Estimated {{price}}",
+    "coverage": "{{priced}} of {{total}} items have a price.",
+    "averagesUsed": "{{total}} use averages. Items priced per lb count 1 as 1 lb.",
+    "bookTitle": "Your prices ({{count}})",
+    "bulkLabel": "Add several prices at once, one item per line",
+    "bulkRejected": "Lines not understood: {{count}}. Please write them like “Milk 3.48”.",
+    "bulkSave": "Save prices",
+    "before": "was {{price}}",
+    "deleteAria": "Delete price for {{name}}"
   },
   "accountModal": {
     "eyebrow": "Optional integration",

@@ -330,6 +330,11 @@ function fallbackCatalog(locale = DEFAULT_CATALOG_LOCALE) {
   );
 }
 
+// Built-in list only, without contacting Bring!.
+export function builtInCatalog(locale = DEFAULT_CATALOG_LOCALE) {
+  return fallbackCatalog(locale);
+}
+
 async function fetchLiveCatalog(locale) {
   const client = new BringApi({ mail: '', password: '' });
   let timer;

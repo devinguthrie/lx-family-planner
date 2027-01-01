@@ -251,6 +251,8 @@
     "bringLoginExpired": "La sesión de Bring! ha expirado. Inicia sesión de nuevo, por favor.",
     "bringItemCount": "Transfiere entre uno y 50 artículos, por favor.",
     "bringNotConnected": "Bring! todavía no está conectado.",
+    "bringDisabled": "Bring! está desactivado en las opciones de la lista.",
+    "groceryPriceInvalid": "Indica un artículo y un precio entre 0,01 $ y 1000 $.",
     "agentApiDisabled": "La interfaz del agente no está activada.",
     "unauthorized": "No autorizado.",
     "familyIdHeaderRequired": "Se requiere un x-family-id válido.",

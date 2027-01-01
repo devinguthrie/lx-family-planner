@@ -3,6 +3,7 @@
     "eyebrow": "Mercado familiar",
     "title": "¿Qué falta en casa?",
     "subtitle": "Explora el catálogo completo de Bring! o añade tu propio artículo.",
+    "subtitleLocal": "Explora los artículos habituales o añade tu propio artículo.",
     "statusLive": "En vivo con «{{listName}}»",
     "statusLocal": "Lista familiar local",
     "catalogItems": "{{total}} artículos estándar",
@@ -16,7 +17,8 @@
     "searchAria": "Buscar un artículo o crear uno nuevo",
     "quantityLabel": "Cantidad",
     "quantityAria": "Cantidad o nota",
-    "hint": "¿No aparece? El término que has escrito se añadirá como tu propio artículo de Bring!."
+    "hint": "¿No aparece? El término que has escrito se añadirá como tu propio artículo de Bring!.",
+    "hintLocal": "¿No aparece? El término que has escrito se añadirá como tu propio artículo."
   },
   "list": {
     "kicker": "Tu lista",
@@ -38,6 +40,38 @@
     "onList": "En la lista",
     "noResultsTitle": "Sin coincidencias en el catálogo; sin problema.",
     "noResultsHint": "Usa «Añadir» para crear «{{query}}» como tu propio artículo."
+  },
+  "options": {
+    "title": "Opciones de la lista",
+    "bringLabel": "Usar Bring!",
+    "bringHint": "Si está desactivado, Bring! se oculta y no se le envía ninguna solicitud. La conexión guardada se conserva.",
+    "pricesLabel": "Estimar precios (dólares estadounidenses)",
+    "pricesHint": "Usa primero los precios que has guardado y, si no hay, medias aproximadas de EE. UU.",
+    "storeLabel": "Tienda",
+    "storePlaceholder": "p. ej. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "Media del oeste de EE. UU., {{month}}: {{price}}",
+    "averageUs": "Media de EE. UU., {{month}}: {{price}}",
+    "savedAt": "{{store}}: {{price}}, comprobado el {{date}}",
+    "yourStore": "Tu tienda",
+    "editTitle": "Precio de {{name}}",
+    "priceLabel": "Precio",
+    "unitLabel": "El precio es",
+    "unitEach": "por unidad",
+    "unitPound": "por lb",
+    "add": "Añadir precio",
+    "chipAria": "Cambiar el precio de {{name}}: {{price}}",
+    "total": "Estimado: {{price}}",
+    "coverage": "{{priced}} de {{total}} artículos tienen precio.",
+    "averagesUsed": "{{total}} usan medias. En los artículos por lb, 1 cuenta como 1 lb.",
+    "bookTitle": "Tus precios ({{count}})",
+    "bulkLabel": "Añade varios precios a la vez, un artículo por línea",
+    "bulkRejected": "Líneas no reconocidas: {{count}}. Escríbelas como «Milk 3.48».",
+    "bulkSave": "Guardar precios",
+    "before": "antes {{price}}",
+    "deleteAria": "Eliminar el precio de {{name}}"
   },
   "accountModal": {
     "eyebrow": "Integración opcional",

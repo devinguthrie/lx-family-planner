@@ -3,6 +3,7 @@
     "eyebrow": "Marché familial",
     "title": "Que manque-t-il à la maison ?",
     "subtitle": "Parcourez tout le catalogue Bring! ou ajoutez votre propre article.",
+    "subtitleLocal": "Parcourez les articles courants ou ajoutez votre propre article.",
     "statusLive": "En direct avec « {{listName}} »",
     "statusLocal": "Liste familiale locale",
     "catalogItems": "{{total}} articles standards",
@@ -16,7 +17,8 @@
     "searchAria": "Rechercher un article ou en créer un nouveau",
     "quantityLabel": "Quantité",
     "quantityAria": "Quantité ou note",
-    "hint": "Introuvable ? Le terme saisi sera ajouté comme votre propre article Bring!."
+    "hint": "Introuvable ? Le terme saisi sera ajouté comme votre propre article Bring!.",
+    "hintLocal": "Introuvable ? Le terme saisi sera ajouté comme votre propre article."
   },
   "list": {
     "kicker": "Votre liste",
@@ -38,6 +40,38 @@
     "onList": "Sur la liste",
     "noResultsTitle": "Aucune correspondance dans le catalogue – pas de problème.",
     "noResultsHint": "Utilisez « Ajouter » pour créer « {{query}} » comme votre propre article."
+  },
+  "options": {
+    "title": "Options de la liste",
+    "bringLabel": "Utiliser Bring!",
+    "bringHint": "Si l’option est désactivée, Bring! est masqué et ne reçoit aucune requête. La connexion enregistrée est conservée.",
+    "pricesLabel": "Estimer les prix (dollars américains)",
+    "pricesHint": "Utilise d’abord vos prix enregistrés, sinon des moyennes américaines approximatives.",
+    "storeLabel": "Magasin",
+    "storePlaceholder": "p. ex. WinCo Temecula"
+  },
+  "prices": {
+    "perPound": "{{price}}/lb",
+    "averageWest": "Moyenne de l’Ouest des États-Unis, {{month}} : {{price}}",
+    "averageUs": "Moyenne des États-Unis, {{month}} : {{price}}",
+    "savedAt": "{{store}} : {{price}}, vérifié le {{date}}",
+    "yourStore": "Votre magasin",
+    "editTitle": "Prix de {{name}}",
+    "priceLabel": "Prix",
+    "unitLabel": "Prix indiqué",
+    "unitEach": "à l’unité",
+    "unitPound": "par lb",
+    "add": "Ajouter un prix",
+    "chipAria": "Modifier le prix de {{name}} : {{price}}",
+    "total": "Estimation : {{price}}",
+    "coverage": "{{priced}} articles sur {{total}} ont un prix.",
+    "averagesUsed": "{{total}} utilisent des moyennes. Pour les articles au lb, 1 compte pour 1 lb.",
+    "bookTitle": "Vos prix ({{count}})",
+    "bulkLabel": "Ajoutez plusieurs prix à la fois, un article par ligne",
+    "bulkRejected": "Lignes non comprises : {{count}}. Écrivez-les comme « Milk 3.48 ».",
+    "bulkSave": "Enregistrer les prix",
+    "before": "avant : {{price}}",
+    "deleteAria": "Supprimer le prix de {{name}}"
   },
   "accountModal": {
     "eyebrow": "Intégration facultative",
