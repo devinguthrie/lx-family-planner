@@ -97,7 +97,7 @@ export default function FamilyCloudWidget() {
       <div className="adult-widget-header">
         <div
           className="adult-widget-heading"
-          style={{ color: '#177f7b' }}
+          style={{ color: 'color-mix(in srgb, #177f7b var(--ink-strength), white)' }}
         >
           <span className="adult-widget-heading-icon" aria-hidden="true">
             <Cloud size={20} />

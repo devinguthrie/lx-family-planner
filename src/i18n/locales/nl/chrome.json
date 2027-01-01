@@ -55,6 +55,20 @@
       "close": "Sluiten",
       "settings": "Instellingen"
     },
+    "darkMode": {
+      "title": "Donkere modus",
+      "options": {
+        "off": "Uit",
+        "on": "Aan",
+        "auto": "Automatisch"
+      },
+      "hint": {
+        "off": "Het ontwerp dat je hieronder kiest wordt gebruikt.",
+        "on": "Jouw ontwerp is al donker.",
+        "auto": "Volgt de lichte of donkere instelling van dit apparaat."
+      },
+      "showing": "{{name}} wordt getoond in plaats van je lichte ontwerp. Alleen op dit apparaat."
+    },
     "themePicker": {
       "openPet": "Pootjeswereld kiezen",
       "openChild": "Mijn themawereld kiezen",

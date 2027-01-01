@@ -55,6 +55,20 @@
       "close": "Chiudi",
       "settings": "Impostazioni"
     },
+    "darkMode": {
+      "title": "Modalità scura",
+      "options": {
+        "off": "No",
+        "on": "Sì",
+        "auto": "Automatica"
+      },
+      "hint": {
+        "off": "Viene usato il design scelto qui sotto.",
+        "on": "Il tuo design è già scuro.",
+        "auto": "Segue l’impostazione chiara o scura di questo dispositivo."
+      },
+      "showing": "Viene mostrato {{name}} al posto del tuo design chiaro. Solo su questo dispositivo."
+    },
     "themePicker": {
       "openPet": "Scegli mondo zampa",
       "openChild": "Scegli il mio mondo a tema",

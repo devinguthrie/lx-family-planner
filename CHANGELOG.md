@@ -6,6 +6,7 @@ German version: [CHANGELOG.de.md](CHANGELOG.de.md)
 
 ## [Unreleased]
 
+- Add a dark mode switch (off, on or automatic) to the design picker. It is saved per device and shows a matching dark design without changing the design chosen in the profile.
 - Add repeating waste pickups (weekly, every two or four weeks) directly in the waste calendar. Dates stay individually editable for holidays, and a whole series can be removed at once.
 
 ## [1.22.2] — 2026-11-05

@@ -55,6 +55,20 @@
       "close": "Cerrar",
       "settings": "Ajustes"
     },
+    "darkMode": {
+      "title": "Modo oscuro",
+      "options": {
+        "off": "No",
+        "on": "Sí",
+        "auto": "Automático"
+      },
+      "hint": {
+        "off": "Se usa el diseño que elijas abajo.",
+        "on": "Tu diseño ya es oscuro.",
+        "auto": "Sigue el ajuste claro u oscuro de este dispositivo."
+      },
+      "showing": "Se muestra {{name}} en lugar de tu diseño claro. Solo en este dispositivo."
+    },
     "themePicker": {
       "openPet": "Elegir mundo de patitas",
       "openChild": "Elegir mi mundo de temas",

@@ -55,6 +55,20 @@
       "close": "Zamknij",
       "settings": "Ustawienia"
     },
+    "darkMode": {
+      "title": "Tryb ciemny",
+      "options": {
+        "off": "Wył.",
+        "on": "Wł.",
+        "auto": "Automatycznie"
+      },
+      "hint": {
+        "off": "Używany jest motyw wybrany poniżej.",
+        "on": "Twój motyw jest już ciemny.",
+        "auto": "Zgodnie z jasnym lub ciemnym ustawieniem tego urządzenia."
+      },
+      "showing": "Zamiast jasnego motywu widoczny jest {{name}}. Tylko na tym urządzeniu."
+    },
     "themePicker": {
       "openPet": "Wybierz świat łap",
       "openChild": "Wybierz mój świat motywów",

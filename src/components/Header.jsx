@@ -2,14 +2,16 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useFamily } from '../context/FamilyContext';
-import { HeartHandshake, Tablet, Star, LogOut, Home, Users, Sparkles, Settings, PawPrint, X, Server, Code2, Monitor, Menu } from 'lucide-react';
+import { HeartHandshake, Tablet, Star, LogOut, Home, Users, Sparkles, Settings, PawPrint, X, Server, Code2, Monitor, Menu, Moon } from 'lucide-react';
 import { isChildProfile, isPetProfile, isWallProfile } from '../constants/roles';
 import {
   ADULT_THEMES,
   CHILD_THEMES,
   CUSTOM_THEME_ID,
+  DARK_MODES,
   PET_THEMES
 } from '../constants/themes';
+import { shownThemeFor } from '../context/familyThemePresentation';
 import { parseCustomThemeCss } from '../../shared/customThemeCss.js';
 import FamilyEditModal from './FamilyTree/FamilyEditModal';
 import PlanLocationHelp from './PlanLocationHelp';
@@ -24,6 +26,7 @@ export default function Header({ onLogout, onOpenServerConfig, onOpenFamilyTree,
   const { t } = useTranslation('chrome');
   const {
     theme, setTheme,
+    darkMode, setDarkMode,
     activeTab, setActiveTab,
     activeHousehold, setActiveHousehold,
     activeMember, familyAccount,
@@ -64,6 +67,12 @@ export default function Header({ onLogout, onOpenServerConfig, onOpenFamilyTree,
         ? [...ADULT_THEMES, customThemeOption]
         : ADULT_THEMES;
   const themeGroup = isPet ? 'pet' : isChild ? 'child' : 'adult';
+  const shownTheme = shownThemeFor(theme, darkMode);
+  const darkModeHint = shownTheme !== theme
+    ? t('header.darkMode.showing', {
+        name: t(`header.themes.${themeGroup}.${shownTheme}.name`)
+      })
+    : t(`header.darkMode.hint.${darkMode}`);
   const themePickerTitle = isPet
     ? t('header.themePicker.titlePet', {
         name:
@@ -250,6 +259,30 @@ export default function Header({ onLogout, onOpenServerConfig, onOpenFamilyTree,
                     >
                       <X size={18} />
                     </button>
+                  </div>
+                  <div className="dark-mode-setting">
+                    <span id="dark-mode-label">
+                      <Moon size={17} aria-hidden="true" /> {t('header.darkMode.title')}
+                    </span>
+                    <div
+                      className="dark-mode-options"
+                      role="group"
+                      aria-labelledby="dark-mode-label"
+                      aria-describedby="dark-mode-hint"
+                    >
+                      {DARK_MODES.map(mode => (
+                        <button
+                          key={mode}
+                          type="button"
+                          className={darkMode === mode ? 'active' : ''}
+                          aria-pressed={darkMode === mode}
+                          onClick={() => setDarkMode(mode)}
+                        >
+                          {t(`header.darkMode.options.${mode}`)}
+                        </button>
+                      ))}
+                    </div>
+                    <small id="dark-mode-hint" role="status">{darkModeHint}</small>
                   </div>
                   <div className="theme-library">
                     {themeGroups.map(group => (

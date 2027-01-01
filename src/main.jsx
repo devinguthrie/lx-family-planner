@@ -4,6 +4,17 @@ import App from './App';
 import { initI18n } from './i18n/index.js';
 import './index.css';
 import './familyCloudMail.css';
+import {
+  applyThemePresentation,
+  readDarkMode
+} from './context/familyThemePresentation';
+
+// Apply the last design before the first render so dark mode never flashes light.
+try {
+  applyThemePresentation(localStorage.getItem('lx_theme'), '', readDarkMode());
+} catch {
+  // FamilyContext applies the design again once the app has started.
+}
 
 // The static service worker is deliberately production-only. Its cache-first
 // strategy is right for an installed PWA, but would otherwise keep stale Vite

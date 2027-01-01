@@ -4,6 +4,7 @@ Alle wichtigen Änderungen am LX Family Planner werden hier festgehalten.
 
 ## [Unveröffentlicht]
 
+- Dunkelmodus (aus, an oder automatisch) in der Designauswahl. Er gilt je Gerät und zeigt ein passendes dunkles Design, ohne das im Profil gewählte Design zu ändern.
 - Wiederkehrende Abholungen (wöchentlich, alle zwei oder vier Wochen) direkt im Müllkalender anlegen. Termine bleiben für Feiertage einzeln änderbar, und eine ganze Serie lässt sich auf einmal entfernen.
 
 ## [1.22.2] – 2026-11-05

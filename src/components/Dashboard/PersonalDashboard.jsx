@@ -89,7 +89,7 @@ function DashboardCardHeader({
   const { t } = useTranslation('dashboard');
   return (
     <div className="adult-widget-header">
-      <div className="adult-widget-heading" style={{ color: tone }}>
+      <div className="adult-widget-heading" style={{ color: `color-mix(in srgb, ${tone} var(--ink-strength), white)` }}>
         <span className="adult-widget-heading-icon" aria-hidden="true">
           <Icon size={20} />
         </span>

@@ -765,7 +765,7 @@ export default function ChoreRewardsPlanner() {
 
                   {/* Child Specific Badge */}
                   <div style={{ marginBottom: 8 }}>
-                    <span className="badge" style={{ background: targetChild ? targetChild.color : 'var(--primary)', color: 'white', fontSize: '0.75rem' }}>
+                    <span className="badge" style={{ background: targetChild ? targetChild.color : 'var(--primary)', color: targetChild ? 'white' : 'var(--on-primary)', fontSize: '0.75rem' }}>
                       {targetChild
                         ? t('shop.forChild', { name: targetChild.name })
                         : t('shop.forAllChildren')}

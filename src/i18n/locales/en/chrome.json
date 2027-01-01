@@ -55,6 +55,20 @@
       "close": "Close",
       "settings": "Settings"
     },
+    "darkMode": {
+      "title": "Dark mode",
+      "options": {
+        "off": "Off",
+        "on": "On",
+        "auto": "Automatic"
+      },
+      "hint": {
+        "off": "Uses the design you choose below.",
+        "on": "Your design is already dark.",
+        "auto": "Follows this device’s light or dark setting."
+      },
+      "showing": "Showing {{name}} instead of your light design. Saved on this device only."
+    },
     "themePicker": {
       "openPet": "Choose paw world",
       "openChild": "Choose my theme world",

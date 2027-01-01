@@ -55,6 +55,20 @@
       "close": "关闭",
       "settings": "设置"
     },
+    "darkMode": {
+      "title": "深色模式",
+      "options": {
+        "off": "关闭",
+        "on": "开启",
+        "auto": "自动"
+      },
+      "hint": {
+        "off": "使用你在下方选择的设计。",
+        "on": "你的设计已经是深色。",
+        "auto": "跟随此设备的浅色或深色设置。"
+      },
+      "showing": "当前显示“{{name}}”，代替你的浅色设计。仅在此设备上生效。"
+    },
     "themePicker": {
       "openPet": "选择爪印世界",
       "openChild": "选择我的主题世界",

@@ -55,6 +55,20 @@
       "close": "Fermer",
       "settings": "Réglages"
     },
+    "darkMode": {
+      "title": "Mode sombre",
+      "options": {
+        "off": "Non",
+        "on": "Oui",
+        "auto": "Automatique"
+      },
+      "hint": {
+        "off": "Le design choisi ci-dessous est utilisé.",
+        "on": "Votre design est déjà sombre.",
+        "auto": "Suit le réglage clair ou sombre de cet appareil."
+      },
+      "showing": "{{name}} remplace votre design clair. Uniquement sur cet appareil."
+    },
     "themePicker": {
       "openPet": "Choisir l'univers des pattes",
       "openChild": "Choisir mon univers",

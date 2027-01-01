@@ -27,6 +27,40 @@ export const PET_THEMES = Object.freeze([
   { id: 'midnight', icon: '🌙', color: '#164f49', accent: '#e0a65b' }
 ]);
 
+export const DARK_MODES = Object.freeze(['off', 'on', 'auto']);
+
+// Every light design has a dark counterpart among the existing designs.
+// Designs missing here are already dark and stay as they are.
+const DARK_COUNTERPARTS = Object.freeze({
+  linen: 'graphite',
+  clear: 'graphite',
+  [CUSTOM_THEME_ID]: 'graphite',
+  light: 'midnight',
+  ocean: 'midnight',
+  unicorn: 'space',
+  fairy: 'space',
+  dino: 'space',
+  sunshine: 'space',
+  adventure: 'space'
+});
+
+export function normalizeDarkMode(mode) {
+  return DARK_MODES.includes(mode) ? mode : 'off';
+}
+
+export function isLightTheme(themeId) {
+  return Object.hasOwn(DARK_COUNTERPARTS, themeId);
+}
+
+export function resolveTheme(themeId, darkMode, deviceIsDark) {
+  const chosen = themeId || 'light';
+  const wantsDark =
+    darkMode === 'on' || (darkMode === 'auto' && Boolean(deviceIsDark));
+  return wantsDark && isLightTheme(chosen)
+    ? DARK_COUNTERPARTS[chosen]
+    : chosen;
+}
+
 export const PLAIN_THEME_IDS = new Set(
   [
     ...ADULT_THEMES.filter(theme => theme.plain).map(theme => theme.id),

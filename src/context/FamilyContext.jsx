@@ -52,7 +52,13 @@ import {
   initialWebPushState,
   resourceWithDefaults
 } from './familyContextState';
-import { applyThemePresentation } from './familyThemePresentation';
+import {
+  applyThemePresentation,
+  onDeviceDarkChange,
+  readDarkMode,
+  storeDarkMode
+} from './familyThemePresentation';
+import { isLightTheme } from '../constants/themes';
 import { makeClientId } from './familyContextHelpers';
 import { applyFamilyBootstrap } from './familyBootstrap';
 import { useFamilyToast } from './useFamilyToast';
@@ -187,6 +193,7 @@ export function FamilyProvider({ children }) {
   const [theme, setThemeState] = useState(
     () => localStorage.getItem('lx_theme') || 'light'
   );
+  const [darkMode, setDarkModeState] = useState(readDarkMode);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [quickAddDefaultType, setQuickAddDefaultType] = useState('event');
@@ -551,7 +558,11 @@ export function FamilyProvider({ children }) {
   useEffect(() => {
     const nextTheme = activeMember?.theme || theme || 'light';
     setThemeState(nextTheme);
-    applyThemePresentation(nextTheme, activeMember?.customThemeCss || '');
+    applyThemePresentation(
+      nextTheme,
+      activeMember?.customThemeCss || '',
+      darkMode
+    );
     document.documentElement.setAttribute(
       'data-profile-mode',
       isPetProfile(activeMember)
@@ -564,8 +575,18 @@ export function FamilyProvider({ children }) {
     activeMember?.customThemeCss,
     activeMember?.id,
     activeMember?.role,
-    activeMember?.theme
+    activeMember?.theme,
+    darkMode
   ]);
+
+  useEffect(() => {
+    if (darkMode !== 'auto') return undefined;
+    return onDeviceDarkChange(() => applyThemePresentation(
+      activeMember?.theme || theme,
+      activeMember?.customThemeCss || '',
+      darkMode
+    ));
+  }, [activeMember?.customThemeCss, activeMember?.theme, darkMode, theme]);
 
   const setActiveHousehold = useCallback(value => {
     setActiveHouseholdState(value);
@@ -694,9 +715,25 @@ export function FamilyProvider({ children }) {
     }
   }, [releaseNotes, showToast]);
 
+  const setDarkMode = useCallback(mode => {
+    storeDarkMode(mode);
+    setDarkModeState(mode);
+  }, []);
+
+  // Choosing a light design is a request to see it, so a fixed dark mode ends.
+  const darkModeForChosenTheme = useCallback(nextTheme => {
+    if (darkMode !== 'on' || !isLightTheme(nextTheme)) return darkMode;
+    setDarkMode('off');
+    return 'off';
+  }, [darkMode, setDarkMode]);
+
   const setTheme = useCallback(async nextTheme => {
     setThemeState(nextTheme);
-    applyThemePresentation(nextTheme, activeMember?.customThemeCss || '');
+    applyThemePresentation(
+      nextTheme,
+      activeMember?.customThemeCss || '',
+      darkModeForChosenTheme(nextTheme)
+    );
     localStorage.setItem('lx_theme', nextTheme);
     if (!activeMember?.id) return;
     try {
@@ -715,7 +752,12 @@ export function FamilyProvider({ children }) {
         'error'
       );
     }
-  }, [activeMember?.customThemeCss, activeMember?.id, showToast]);
+  }, [
+    activeMember?.customThemeCss,
+    activeMember?.id,
+    darkModeForChosenTheme,
+    showToast
+  ]);
 
   const previewCustomThemeCss = useCallback(css =>
     applyThemePresentation(CUSTOM_THEME_ID, css), []);
@@ -724,11 +766,13 @@ export function FamilyProvider({ children }) {
     const savedTheme = activeMember?.theme || theme || 'light';
     return applyThemePresentation(
       savedTheme,
-      activeMember?.customThemeCss || ''
+      activeMember?.customThemeCss || '',
+      darkMode
     );
   }, [
     activeMember?.customThemeCss,
     activeMember?.theme,
+    darkMode,
     theme
   ]);
 
@@ -737,7 +781,11 @@ export function FamilyProvider({ children }) {
     if (!validation.valid || !activeMember?.id) return null;
     const nextTheme = validation.css ? CUSTOM_THEME_ID : 'linen';
     setThemeState(nextTheme);
-    applyThemePresentation(nextTheme, validation.css);
+    applyThemePresentation(
+      nextTheme,
+      validation.css,
+      darkModeForChosenTheme(nextTheme)
+    );
     localStorage.setItem('lx_theme', nextTheme);
     try {
       const data = await apiRequest(`/api/members/${activeMember.id}`, {
@@ -3524,6 +3572,8 @@ export function FamilyProvider({ children }) {
     refreshBootstrap,
     theme,
     setTheme,
+    darkMode,
+    setDarkMode,
     previewCustomThemeCss,
     restoreCustomThemeCss,
     saveCustomThemeCss,

@@ -55,6 +55,20 @@
       "close": "Schließen",
       "settings": "Einstellungen"
     },
+    "darkMode": {
+      "title": "Dunkelmodus",
+      "options": {
+        "off": "Aus",
+        "on": "An",
+        "auto": "Automatisch"
+      },
+      "hint": {
+        "off": "Es gilt das unten gewählte Design.",
+        "on": "Dein Design ist bereits dunkel.",
+        "auto": "Folgt der Hell-/Dunkel-Einstellung dieses Geräts."
+      },
+      "showing": "Statt deines hellen Designs wird {{name}} angezeigt. Gilt nur auf diesem Gerät."
+    },
     "themePicker": {
       "openPet": "Pfotenwelt wählen",
       "openChild": "Meine Themenwelt wählen",
